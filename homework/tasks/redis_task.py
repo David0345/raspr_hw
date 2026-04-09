@@ -17,6 +17,7 @@ class UsersByTitleStorage:
         можно было за один запрос получить список уникальных пользователей,
         имеющих объявления с заданным заголовком.
         """
+        await self._client.sadd(title, user_id)
         # YOUR CODE GOES HERE
 
     async def find_users_by_title(self, title: str) -> list[int]:
@@ -24,4 +25,6 @@ class UsersByTitleStorage:
         Напишите код для поиска уникальных user_id, имеющих хотя бы одно объявление
         с заданным title.
         """
+        users = await self._client.smembers(title)
+        return [int(user) for user in users]
         # YOUR CODE GOES HERE
